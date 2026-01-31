@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates - Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">📋 Resume Builder</div>
+            <div class="nav-links">
+                <a href="dashboard.html">← Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Choose a Template</h1>
+        <p class="subtitle">Select a professional template for your resume</p>
+
+        <div class="templates-grid">
+            <div class="template-card" data-template="professional">
+                <div class="template-preview-large">
+                    <div class="preview-header">
+                        <div class="preview-name">Sara Irfan</div>
+                        <div class="preview-contact">sara@email.com</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">EXPERIENCE</div>
+                        <div class="preview-line"></div>
+                        <div class="preview-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">EDUCATION</div>
+                        <div class="preview-line"></div>
+                    </div>
+                </div>
+                <h3>Professional</h3>
+                <p>Clean and modern design</p>
+                <button class="btn btn-primary btn-block">Use Template</button>
+            </div>
+
+            <div class="template-card" data-template="modern">
+                <div class="template-preview-large modern">
+                    <div class="preview-header">
+                        <div class="preview-name">Ahmed</div>
+                        <div class="preview-contact">ahmed@email.com</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">EXPERIENCE</div>
+                        <div class="preview-line"></div>
+                        <div class="preview-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">SKILLS</div>
+                        <div class="preview-line"></div>
+                    </div>
+                </div>
+                <h3>Modern</h3>
+                <p>Contemporary and stylish</p>
+                <button class="btn btn-primary btn-block">Use Template</button>
+            </div>
+
+            <div class="template-card" data-template="classic">
+                <div class="template-preview-large classic">
+                    <div class="preview-header">
+                        <div class="preview-name">Ali Raza</div>
+                        <div class="preview-contact">Aliraza@email.com</div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">EXPERIENCE</div>
+                        <div class="preview-line"></div>
+                        <div class="preview-line short"></div>
+                    </div>
+                    <div class="preview-section">
+                        <div class="preview-title">EDUCATION</div>
+                        <div class="preview-line"></div>
+                    </div>
+                </div>
+                <h3>Classic</h3>
+                <p>Traditional and timeless</p>
+                <button class="btn btn-primary btn-block">Use Template</button>
+            </div>
+        </div>
+
+        <div class="template-features">
+            <h3>Template Features</h3>
+            <ul>
+                <li>✓ Switch templates anytime without losing data</li>
+                <li>✓ All templates are ATS-friendly</li>
+                <li>✓ Responsive design for all devices</li>
+                <li>✓ Professional formatting and spacing</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script>
+        // Handle template selection
+        document.querySelectorAll('.template-card button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const template = this.closest('.template-card').dataset.template;
+                localStorage.setItem('selectedTemplate', template);
+                
+                // Check if coming from preview page
+                const urlParams = new URLSearchParams(window.location.search);
+                const resumeId = urlParams.get('resumeId');
+                
+                if (resumeId) {
+                    window.location.href = `preview-resume.html?id=${resumeId}`;
+                } else {
+                    window.location.href = 'create-resume.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

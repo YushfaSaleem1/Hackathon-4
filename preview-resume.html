@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">📋 Resume Builder</div>
+            <div class="nav-links">
+                <a href="dashboard.html">← Dashboard</a>
+                <button id="deleteAllBtn" class="btn btn-small btn-secondary">Delete</button>
+                <button id="editBtn" class="btn btn-small btn-secondary">Edit</button>
+                <button id="downloadBtn" class="btn btn-small btn-primary">Download PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="preview-actions">
+            <h2 id="resumeTitleDisplay">Resume Preview</h2>
+            <a href="templates.html" id="changeTemplateBtn" class="btn btn-small btn-secondary">Change Template</a>
+        </div>
+
+        <!-- Resume Preview Area -->
+        <div id="resumePreview" class="resume-preview">
+            <!-- Resume content will be rendered here based on template -->
+        </div>
+    </div>
+
+    <!-- Hidden templates for PDF generation -->
+    <script id="professionalTemplate" type="text/html">
+        <div class="resume-container professional-template">
+            <div class="resume-header">
+                <h1>{{fullName}}</h1>
+                <p class="contact-info">
+                    {{email}} | {{phone}} | {{location}}
+                    {{#if linkedin}}<br>{{linkedin}}{{/if}}
+                </p>
+            </div>
+
+            {{#if summary}}
+            <div class="resume-section">
+                <h2>PROFESSIONAL SUMMARY</h2>
+                <p>{{summary}}</p>
+            </div>
+            {{/if}}
+
+            {{#if experience}}
+            <div class="resume-section">
+                <h2>WORK EXPERIENCE</h2>
+                {{#each experience}}
+                <div class="resume-item">
+                    <div class="item-header">
+                        <strong>{{title}}</strong>
+                        <span>{{startDate}} - {{endDate}}</span>
+                    </div>
+                    <div class="item-subheader">{{company}}</div>
+                    <p>{{description}}</p>
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if education}}
+            <div class="resume-section">
+                <h2>EDUCATION</h2>
+                {{#each education}}
+                <div class="resume-item">
+                    <div class="item-header">
+                        <strong>{{degree}}</strong>
+                        <span>{{startDate}} - {{endDate}}</span>
+                    </div>
+                    <div class="item-subheader">{{institution}}</div>
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if skills}}
+            <div class="resume-section">
+                <h2>SKILLS</h2>
+                <div class="skills-list">{{skills}}</div>
+            </div>
+            {{/if}}
+
+            {{#if projects}}
+            <div class="resume-section">
+                <h2>PROJECTS & CERTIFICATIONS</h2>
+                {{#each projects}}
+                <div class="resume-item">
+                    <strong>{{name}}</strong>
+                    <p>{{description}}</p>
+                    {{#if link}}<p class="project-link">{{link}}</p>{{/if}}
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if languages}}
+            <div class="resume-section">
+                <h2>LANGUAGES</h2>
+                {{#each languages}}
+                <div class="language-item">{{language}} - {{proficiency}}</div>
+                {{/each}}
+            </div>
+            {{/if}}
+        </div>
+    </script>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/preview.js"></script>
+</body>
+</html>
